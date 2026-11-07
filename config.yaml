@@ -1,0 +1,28 @@
+# One config file per channel. For a second channel (e.g. TradeWithDP) copy this file and .env, change the brand, the paths
+# and the bot/accounts in its .env, and run:  python manager.py --config tradewithdp/config.yaml run
+brand: TechWithDP
+db_path: video_manager.db          # relative to this file
+downloads_dir: downloads
+env_file: .env                     # credentials; never put keys in this file
+
+schedule:
+  post_time: "18:00"               # local time of the daily posting slot ("trend watching time")
+  videos_per_slot: 3               # how many queued videos go out per slot; the rest wait for tomorrow
+  gap_minutes: 20                  # pause between videos inside one slot
+  poll_seconds: 30                 # how often `run` looks at the clock
+
+platforms:                         # a platform set to false is never attempted
+  youtube: true
+  facebook: true
+  instagram: true
+
+youtube:
+  privacy: public                  # public | unlisted | private. NOTE: uploads from an unaudited Google API project are forced private
+  category_id: "28"                # Science & Technology
+facebook:
+  graph_version: v21.0
+instagram:
+  graph_version: v21.0
+  share_to_feed: true
+
+notify: true                       # post a short result message in the Telegram group after each video
