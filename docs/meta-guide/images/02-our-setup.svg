@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker>
+  </defs>
+  <rect width="1600" height="980" fill="#fafaf7"/>
+  <text x="60" y="58" font-size="34" font-weight="700" fill="#1c1c1c">Our setup, end to end (TechWithDP)</text>
+  <text x="60" y="90" font-size="18" fill="#666">Top row: what happens to one video. Bottom: the Meta objects that make the last step allowed.</text>
+
+  <!-- flow row -->
+  <text x="60" y="132" font-size="15" font-weight="700" fill="#888" letter-spacing="1">THE VIDEO'S JOURNEY</text>
+  <g font-size="20" font-weight="700" text-anchor="middle">
+    <rect x="60" y="150" width="270" height="120" rx="12" fill="#fff" stroke="#555" stroke-width="2"/><text x="195" y="188" fill="#1c1c1c">Service 1</text><text x="195" y="216" font-size="16" font-weight="400" fill="#444">tech-shorts makes the video</text><text x="195" y="240" font-size="16" font-weight="400" fill="#444">and sends it to Telegram</text>
+    <rect x="380" y="150" width="270" height="120" rx="12" fill="#e6f4fb" stroke="#229ed9" stroke-width="2"/><text x="515" y="188" fill="#1c1c1c">Telegram group</text><text x="515" y="216" font-size="16" font-weight="400" fill="#444">you press Approve or Reject</text><text x="515" y="240" font-size="16" font-weight="400" fill="#444">(only allowed user ids count)</text>
+    <rect x="700" y="150" width="270" height="120" rx="12" fill="#fff" stroke="#555" stroke-width="2"/><text x="835" y="188" fill="#1c1c1c">video_manager</text><text x="835" y="216" font-size="16" font-weight="400" fill="#444">queues it, posts at 18:00</text><text x="835" y="240" font-size="16" font-weight="400" fill="#444">reads id + token from .env</text>
+    <rect x="1020" y="150" width="270" height="120" rx="12" fill="#fff" stroke="#555" stroke-width="2"/><text x="1155" y="188" fill="#1c1c1c">Graph API</text><text x="1155" y="216" font-size="16" font-weight="400" fill="#444">graph.facebook.com checks</text><text x="1155" y="240" font-size="16" font-weight="400" fill="#444">token, permission, account</text>
+    <rect x="1340" y="150" width="200" height="120" rx="12" fill="#fde8f1" stroke="#d6249f" stroke-width="2"/><text x="1440" y="188" fill="#a31a78">Reel is live</text><text x="1440" y="216" font-size="16" font-weight="400" fill="#444">on tech.with.dp</text><text x="1440" y="240" font-size="16" font-weight="400" fill="#444">(public)</text>
+  </g>
+  <g stroke="#555" stroke-width="2.5" marker-end="url(#a)">
+    <line x1="330" y1="210" x2="380" y2="210"/><line x1="650" y1="210" x2="700" y2="210"/><line x1="970" y1="210" x2="1020" y2="210"/><line x1="1290" y1="210" x2="1340" y2="210"/>
+  </g>
+
+  <!-- portfolio -->
+  <text x="60" y="330" font-size="15" font-weight="700" fill="#888" letter-spacing="1">WHY THE GRAPH API SAYS YES</text>
+  <rect x="60" y="346" width="1480" height="400" rx="16" fill="#fff9e6" stroke="#d4a017" stroke-width="2.5"/>
+  <text x="90" y="386" font-size="22" font-weight="700" fill="#1c1c1c">Business portfolio "Ideawithdp"</text>
+  <text x="90" y="412" font-size="16" fill="#555">the container that owns the three things below</text>
+
+  <rect x="90" y="440" width="410" height="270" rx="12" fill="#fff" stroke="#d6249f" stroke-width="2.5"/>
+  <text x="295" y="476" font-size="20" font-weight="700" text-anchor="middle" fill="#a31a78">Instagram account</text>
+  <text x="295" y="508" font-size="17" text-anchor="middle" fill="#333">tech.with.dp</text>
+  <text x="295" y="534" font-size="16" text-anchor="middle" fill="#444">Professional (Business/Creator)</text>
+  <text x="295" y="560" font-size="16" text-anchor="middle" fill="#444">numeric id 17841462927795456</text>
+  <text x="295" y="596" font-size="16" text-anchor="middle" fill="#444">Added as "Instagram tester"</text>
+  <text x="295" y="620" font-size="16" text-anchor="middle" fill="#444">on the Meta app (Development</text>
+  <text x="295" y="644" font-size="16" text-anchor="middle" fill="#444">mode needs this)</text>
+  <text x="295" y="684" font-size="15" font-weight="700" text-anchor="middle" fill="#a31a78">where the Reel is published</text>
+
+  <rect x="580" y="440" width="410" height="270" rx="12" fill="#fff" stroke="#555" stroke-width="2.5"/>
+  <text x="785" y="476" font-size="20" font-weight="700" text-anchor="middle" fill="#1c1c1c">Meta app "withdp"</text>
+  <text x="785" y="508" font-size="16" text-anchor="middle" fill="#444">Type: Business · Mode: Development</text>
+  <text x="785" y="540" font-size="16" text-anchor="middle" fill="#444">Product: Instagram (Unified login)</text>
+  <text x="785" y="572" font-size="16" text-anchor="middle" fill="#444">Owner/admin: Facebook profile</text>
+  <text x="785" y="596" font-size="16" text-anchor="middle" fill="#444">"Dharnish DP"</text>
+  <text x="785" y="632" font-size="16" text-anchor="middle" fill="#444">Development mode is enough because</text>
+  <text x="785" y="656" font-size="16" text-anchor="middle" fill="#444">you post only to your own account</text>
+  <text x="785" y="684" font-size="15" font-weight="700" text-anchor="middle" fill="#333">the identity of video_manager</text>
+
+  <rect x="1070" y="440" width="410" height="270" rx="12" fill="#fff" stroke="#17702f" stroke-width="2.5"/>
+  <text x="1275" y="476" font-size="20" font-weight="700" text-anchor="middle" fill="#17702f">System user + access token</text>
+  <text x="1275" y="508" font-size="16" text-anchor="middle" fill="#444">Type: SYSTEM_USER, never expires</text>
+  <text x="1275" y="540" font-size="16" text-anchor="middle" fill="#444">Granted: instagram_basic,</text>
+  <text x="1275" y="564" font-size="16" text-anchor="middle" fill="#444">instagram_content_publish</text>
+  <text x="1275" y="588" font-size="16" text-anchor="middle" fill="#444">(plus ads/comments/messages,</text>
+  <text x="1275" y="612" font-size="16" text-anchor="middle" fill="#444">which we do not need)</text>
+  <text x="1275" y="652" font-size="16" text-anchor="middle" fill="#444">Stored only in .env (git-ignored)</text>
+  <text x="1275" y="684" font-size="15" font-weight="700" text-anchor="middle" fill="#17702f">the key that proves permission</text>
+
+  <line x1="1070" y1="575" x2="990" y2="575" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="580" y1="575" x2="500" y2="575" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="1030" y="560" font-size="13" text-anchor="middle" fill="#666">issued for</text>
+  <text x="540" y="560" font-size="13" text-anchor="middle" fill="#666">may post to</text>
+
+  <!-- profile -->
+  <rect x="60" y="790" width="520" height="150" rx="12" fill="#e7f0fe" stroke="#1877f2" stroke-width="2"/>
+  <text x="320" y="826" font-size="20" font-weight="700" text-anchor="middle" fill="#0b4fb3">You: Facebook profile "Dharnish DP"</text>
+  <text x="320" y="856" font-size="16" text-anchor="middle" fill="#444">logs in to developers.facebook.com and</text>
+  <text x="320" y="880" font-size="16" text-anchor="middle" fill="#444">business.facebook.com, creates the app,</text>
+  <text x="320" y="904" font-size="16" text-anchor="middle" fill="#444">the portfolio and the token. Not used by the poster.</text>
+  <line x1="320" y1="790" x2="320" y2="746" stroke="#555" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="332" y="772" font-size="14" fill="#666">admin of the portfolio and app</text>
+
+  <rect x="640" y="790" width="900" height="150" rx="12" fill="#f6f6f2" stroke="#999" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="1090" y="826" font-size="20" font-weight="700" text-anchor="middle" fill="#333">What we did NOT need</text>
+  <text x="1090" y="858" font-size="16" text-anchor="middle" fill="#444">A Facebook Page. The older "Facebook Login" route reaches Instagram through a Page; the system-user route goes straight</text>
+  <text x="1090" y="882" font-size="16" text-anchor="middle" fill="#444">to the Instagram account. "tech.with.dp" on Facebook turned out to be a profile, not a Page, which is why that route</text>
+  <text x="1090" y="906" font-size="16" text-anchor="middle" fill="#444">returned nothing. Facebook posting later will need a real Page.</text>
+</svg>

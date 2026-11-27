@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#fafaf7"/>
+  <text x="60" y="58" font-size="34" font-weight="700" fill="#1c1c1c">How one Reel is published (poster/instagram.py)</text>
+  <text x="60" y="90" font-size="18" fill="#666">Four calls in order. Time flows downward.</text>
+
+  <!-- lanes -->
+  <g font-size="20" font-weight="700" text-anchor="middle">
+    <rect x="80" y="120" width="300" height="60" rx="10" fill="#fff" stroke="#555" stroke-width="2"/><text x="230" y="157" fill="#1c1c1c">video_manager</text>
+    <rect x="460" y="120" width="300" height="60" rx="10" fill="#fff" stroke="#555" stroke-width="2"/><text x="610" y="157" fill="#1c1c1c">Graph API</text>
+    <rect x="840" y="120" width="300" height="60" rx="10" fill="#fff" stroke="#555" stroke-width="2"/><text x="990" y="157" fill="#1c1c1c">Upload server</text>
+    <rect x="1220" y="120" width="300" height="60" rx="10" fill="#fde8f1" stroke="#d6249f" stroke-width="2"/><text x="1370" y="157" fill="#a31a78">Instagram</text>
+  </g>
+  <g stroke="#bbb" stroke-width="2" stroke-dasharray="6 6">
+    <line x1="230" y1="180" x2="230" y2="860"/><line x1="610" y1="180" x2="610" y2="860"/><line x1="990" y1="180" x2="990" y2="860"/><line x1="1370" y1="180" x2="1370" y2="860"/>
+  </g>
+
+  <!-- step 1 -->
+  <circle cx="110" cy="240" r="18" fill="#1c1c1c"/><text x="110" y="247" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+  <line x1="230" y1="240" x2="610" y2="240" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="420" y="224" font-size="16" font-weight="700" text-anchor="middle" fill="#1c1c1c">POST /{ig-id}/media</text>
+  <text x="420" y="268" font-size="14" text-anchor="middle" fill="#555">media_type=REELS, upload_type=resumable, caption</text>
+  <line x1="610" y1="300" x2="230" y2="300" stroke="#333" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+  <text x="420" y="292" font-size="14" text-anchor="middle" fill="#555">returns container id + upload address</text>
+  <text x="650" y="224" font-size="14" fill="#666">= create an empty Reel slot</text>
+
+  <!-- step 2 -->
+  <circle cx="110" cy="380" r="18" fill="#1c1c1c"/><text x="110" y="387" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+  <line x1="230" y1="380" x2="990" y2="380" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="610" y="364" font-size="16" font-weight="700" text-anchor="middle" fill="#1c1c1c">POST the video bytes to that address</text>
+  <text x="610" y="406" font-size="14" text-anchor="middle" fill="#555">header: Authorization: OAuth &lt;token&gt;, file_size</text>
+  <text x="1010" y="384" font-size="14" fill="#b45309">a timeout here = PostUncertain (never retried)</text>
+
+  <!-- step 3 -->
+  <circle cx="110" cy="480" r="18" fill="#1c1c1c"/><text x="110" y="487" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+  <line x1="230" y1="480" x2="610" y2="480" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="420" y="464" font-size="16" font-weight="700" text-anchor="middle" fill="#1c1c1c">GET /{container}?fields=status_code</text>
+  <text x="420" y="508" font-size="14" text-anchor="middle" fill="#555">every 5 s, up to 5 minutes</text>
+  <line x1="1370" y1="540" x2="610" y2="540" stroke="#333" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+  <text x="990" y="530" font-size="14" text-anchor="middle" fill="#555">Instagram processes the video, then status = FINISHED</text>
+  <rect x="1060" y="556" width="460" height="52" rx="8" fill="#fff4e0" stroke="#d4a017"/>
+  <text x="1290" y="578" font-size="14" text-anchor="middle" fill="#444">ERROR / EXPIRED → PostError, retried at next slot</text>
+  <text x="1290" y="598" font-size="14" text-anchor="middle" fill="#444">still processing after 5 min → PostError too</text>
+
+  <!-- step 4 -->
+  <circle cx="110" cy="680" r="18" fill="#1c1c1c"/><text x="110" y="687" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+  <line x1="230" y1="680" x2="610" y2="680" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="420" y="664" font-size="16" font-weight="700" text-anchor="middle" fill="#1c1c1c">POST /{ig-id}/media_publish</text>
+  <text x="420" y="708" font-size="14" text-anchor="middle" fill="#555">creation_id = container id</text>
+  <line x1="610" y1="680" x2="1370" y2="680" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="990" y="670" font-size="14" text-anchor="middle" fill="#555">publishes the finished Reel</text>
+  <line x1="610" y1="760" x2="230" y2="760" stroke="#333" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+  <text x="420" y="752" font-size="14" text-anchor="middle" fill="#555">returns the media id (saved in the database)</text>
+
+  <rect x="80" y="800" width="1440" height="150" rx="12" fill="#eef7ef" stroke="#25a244" stroke-width="2"/>
+  <text x="110" y="836" font-size="19" font-weight="700" fill="#17702f">Result of our first live run (27 Nov 2026)</text>
+  <text x="110" y="868" font-size="16" fill="#333">Video 800061e3 → media id 18038412962668613 → REELS, VIDEO, posted 12:09 UTC.</text>
+  <text x="110" y="896" font-size="16" fill="#333">Why steps are split: a Reel can be big, so Instagram wants an empty slot first, then the bytes, then a wait for processing, then publish.</text>
+  <text x="110" y="924" font-size="16" fill="#333">Why PostUncertain exists: if the upload times out we cannot know whether Instagram kept it, and a retry could publish the same Reel twice.</text>
+</svg>

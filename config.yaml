@@ -12,8 +12,8 @@ schedule:
   poll_seconds: 30                 # how often `run` looks at the clock
 
 platforms:                         # a platform set to false is never attempted
-  youtube: true
-  facebook: true
+  youtube: false
+  facebook: false
   instagram: true
 
 youtube:

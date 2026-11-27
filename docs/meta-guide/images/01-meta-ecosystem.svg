@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1150" width="1600" height="1150" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker>
+  </defs>
+  <rect width="1600" height="1150" fill="#fafaf7"/>
+  <text x="60" y="58" font-size="34" font-weight="700" fill="#1c1c1c">How Meta's pieces fit together</text>
+  <text x="60" y="90" font-size="18" fill="#666">Company → products → identities → business container → developer tools. Read it top to bottom.</text>
+
+  <!-- 1 company -->
+  <text x="60" y="130" font-size="15" font-weight="700" fill="#888" letter-spacing="1">1 · THE COMPANY</text>
+  <rect x="60" y="142" width="1480" height="70" rx="12" fill="#eef2f7" stroke="#8a9bb0" stroke-width="2"/>
+  <text x="800" y="185" font-size="24" font-weight="700" text-anchor="middle" fill="#1c1c1c">Meta Platforms  <tspan font-weight="400" font-size="19" fill="#444">— owns every product below and runs one shared developer platform</tspan></text>
+
+  <!-- 2 products -->
+  <text x="60" y="252" font-size="15" font-weight="700" fill="#888" letter-spacing="1">2 · THE PRODUCTS (the apps you open on your phone)</text>
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <rect x="60" y="266" width="276" height="86" rx="12" fill="#e7f0fe" stroke="#1877f2" stroke-width="2"/><text x="198" y="306" fill="#0b4fb3">Facebook</text><text x="198" y="334" font-size="16" font-weight="400" fill="#444">social network, Pages</text>
+    <rect x="361" y="266" width="276" height="86" rx="12" fill="#fde8f1" stroke="#d6249f" stroke-width="2"/><text x="499" y="306" fill="#a31a78">Instagram</text><text x="499" y="334" font-size="16" font-weight="400" fill="#444">photos, Reels, Stories</text>
+    <rect x="662" y="266" width="276" height="86" rx="12" fill="#e3f6ea" stroke="#25a244" stroke-width="2"/><text x="800" y="306" fill="#17702f">WhatsApp</text><text x="800" y="334" font-size="16" font-weight="400" fill="#444">messaging</text>
+    <rect x="963" y="266" width="276" height="86" rx="12" fill="#ecebff" stroke="#6b5bff" stroke-width="2"/><text x="1101" y="306" fill="#4a3cd1">Messenger</text><text x="1101" y="334" font-size="16" font-weight="400" fill="#444">chat</text>
+    <rect x="1264" y="266" width="276" height="86" rx="12" fill="#eeeeee" stroke="#666" stroke-width="2"/><text x="1402" y="306" fill="#333">Threads</text><text x="1402" y="334" font-size="16" font-weight="400" fill="#444">short text posts</text>
+  </g>
+
+  <!-- 3 accounts center -->
+  <text x="560" y="392" font-size="15" font-weight="700" fill="#888" letter-spacing="1">3 · ACCOUNTS CENTER (the glue)</text>
+  <rect x="60" y="404" width="1480" height="64" rx="12" fill="#f3efe6" stroke="#b5a77f" stroke-width="2"/>
+  <text x="800" y="443" font-size="19" text-anchor="middle" fill="#333">Links your Facebook and Instagram identities so one login, one "shared with" setting and the "Facebook: tech.with.dp" row on Instagram work</text>
+  <line x1="198" y1="352" x2="198" y2="404" stroke="#999" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="499" y1="352" x2="499" y2="404" stroke="#999" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- 4 inside each product -->
+  <text x="60" y="508" font-size="15" font-weight="700" fill="#888" letter-spacing="1">4 · WHAT EXISTS INSIDE EACH PRODUCT</text>
+  <rect x="60" y="520" width="730" height="230" rx="14" fill="#f4f8ff" stroke="#1877f2" stroke-width="1.5"/>
+  <text x="84" y="552" font-size="20" font-weight="700" fill="#0b4fb3">Facebook</text>
+  <rect x="90" y="578" width="320" height="140" rx="10" fill="#ffffff" stroke="#1877f2" stroke-width="2"/>
+  <text x="250" y="610" font-size="20" font-weight="700" text-anchor="middle" fill="#1c1c1c">Personal profile</text>
+  <text x="250" y="640" font-size="16" text-anchor="middle" fill="#444">a human being ("Dharnish DP")</text>
+  <text x="250" y="664" font-size="16" text-anchor="middle" fill="#444">logs in, owns developer apps,</text>
+  <text x="250" y="688" font-size="16" text-anchor="middle" fill="#444">can be admin of Pages</text>
+  <rect x="440" y="578" width="320" height="140" rx="10" fill="#ffffff" stroke="#1877f2" stroke-width="2"/>
+  <text x="600" y="610" font-size="20" font-weight="700" text-anchor="middle" fill="#1c1c1c">Page</text>
+  <text x="600" y="640" font-size="16" text-anchor="middle" fill="#444">a brand or public presence</text>
+  <text x="600" y="664" font-size="16" text-anchor="middle" fill="#444">has no password of its own;</text>
+  <text x="600" y="688" font-size="16" text-anchor="middle" fill="#444">people with roles manage it</text>
+  <line x1="410" y1="648" x2="440" y2="648" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <rect x="810" y="520" width="730" height="230" rx="14" fill="#fff6fa" stroke="#d6249f" stroke-width="1.5"/>
+  <text x="834" y="552" font-size="20" font-weight="700" fill="#a31a78">Instagram</text>
+  <rect x="840" y="578" width="320" height="140" rx="10" fill="#ffffff" stroke="#d6249f" stroke-width="2"/>
+  <text x="1000" y="610" font-size="20" font-weight="700" text-anchor="middle" fill="#1c1c1c">Personal account</text>
+  <text x="1000" y="640" font-size="16" text-anchor="middle" fill="#444">no API for publishing,</text>
+  <text x="1000" y="664" font-size="16" text-anchor="middle" fill="#444">only the app and website</text>
+  <text x="1000" y="688" font-size="16" text-anchor="middle" fill="#444">can post</text>
+  <rect x="1190" y="578" width="320" height="140" rx="10" fill="#ffffff" stroke="#d6249f" stroke-width="3"/>
+  <text x="1350" y="610" font-size="20" font-weight="700" text-anchor="middle" fill="#1c1c1c">Professional account</text>
+  <text x="1350" y="640" font-size="16" text-anchor="middle" fill="#444">Business or Creator ("tech.with.dp")</text>
+  <text x="1350" y="664" font-size="16" text-anchor="middle" fill="#444">gets a numeric Instagram id and</text>
+  <text x="1350" y="688" font-size="16" text-anchor="middle" fill="#444">may use the publishing API</text>
+  <line x1="1160" y1="648" x2="1190" y2="648" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="1175" y="738" font-size="14" text-anchor="middle" fill="#666">free switch in settings</text>
+
+  <!-- 5 portfolio -->
+  <text x="60" y="790" font-size="15" font-weight="700" fill="#888" letter-spacing="1">5 · BUSINESS PORTFOLIO (business.facebook.com)</text>
+  <rect x="60" y="802" width="1480" height="140" rx="14" fill="#fff9e6" stroke="#d4a017" stroke-width="2.5"/>
+  <text x="800" y="840" font-size="21" font-weight="700" text-anchor="middle" fill="#1c1c1c">Business portfolio, e.g. "Ideawithdp"  <tspan font-weight="400" font-size="18" fill="#444">— one owner, many assets, clear permissions</tspan></text>
+  <g font-size="17" text-anchor="middle" fill="#333">
+    <rect x="90" y="866" width="220" height="48" rx="8" fill="#fff" stroke="#d4a017"/><text x="200" y="896">Facebook Pages</text>
+    <rect x="334" y="866" width="220" height="48" rx="8" fill="#fff" stroke="#d4a017"/><text x="444" y="896">Instagram accounts</text>
+    <rect x="578" y="866" width="220" height="48" rx="8" fill="#fff" stroke="#d4a017"/><text x="688" y="896">Meta apps</text>
+    <rect x="822" y="866" width="220" height="48" rx="8" fill="#fff" stroke="#d4a017"/><text x="932" y="896">System users</text>
+    <rect x="1066" y="866" width="220" height="48" rx="8" fill="#fff" stroke="#d4a017"/><text x="1176" y="896">Ad accounts</text>
+    <rect x="1310" y="866" width="220" height="48" rx="8" fill="#fff" stroke="#d4a017"/><text x="1420" y="896">People and roles</text>
+  </g>
+  <line x1="700" y1="750" x2="700" y2="802" stroke="#555" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <line x1="1350" y1="750" x2="1350" y2="802" stroke="#555" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="714" y="782" font-size="14" fill="#666">Pages are added to it</text>
+  <text x="1336" y="782" font-size="14" text-anchor="end" fill="#666">professional accounts are added to it</text>
+
+  <!-- 6 developer platform -->
+  <text x="60" y="984" font-size="15" font-weight="700" fill="#888" letter-spacing="1">6 · THE DEVELOPER PLATFORM (developers.facebook.com): how your code is allowed in. Apps are owned by a portfolio.</text>
+  <g font-size="20" font-weight="700" text-anchor="middle">
+    <rect x="60" y="998" width="350" height="110" rx="12" fill="#ffffff" stroke="#555" stroke-width="2"/><text x="235" y="1034" fill="#1c1c1c">Meta app</text><text x="235" y="1062" font-size="16" font-weight="400" fill="#444">the identity of your code</text><text x="235" y="1086" font-size="16" font-weight="400" fill="#444">("withdp", Development mode)</text>
+    <rect x="436" y="998" width="350" height="110" rx="12" fill="#ffffff" stroke="#555" stroke-width="2"/><text x="611" y="1034" fill="#1c1c1c">Permissions</text><text x="611" y="1062" font-size="16" font-weight="400" fill="#444">what the app may do, e.g.</text><text x="611" y="1086" font-size="16" font-weight="400" fill="#444">instagram_content_publish</text>
+    <rect x="812" y="998" width="350" height="110" rx="12" fill="#ffffff" stroke="#555" stroke-width="2"/><text x="987" y="1034" fill="#1c1c1c">Access token</text><text x="987" y="1062" font-size="16" font-weight="400" fill="#444">a password for the app,</text><text x="987" y="1086" font-size="16" font-weight="400" fill="#444">scoped to some assets</text>
+    <rect x="1188" y="998" width="352" height="110" rx="12" fill="#ffffff" stroke="#555" stroke-width="2"/><text x="1364" y="1034" fill="#1c1c1c">Graph API</text><text x="1364" y="1062" font-size="16" font-weight="400" fill="#444">the web address your code</text><text x="1364" y="1086" font-size="16" font-weight="400" fill="#444">calls (graph.facebook.com)</text>
+  </g>
+  <line x1="410" y1="1053" x2="436" y2="1053" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="786" y1="1053" x2="812" y2="1053" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="1162" y1="1053" x2="1188" y2="1053" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="60" y="1136" font-size="14" fill="#888">Names and menus change often at Meta; the concepts above stay stable. Written 27 Nov 2026 from the TechWithDP setup.</text>
+</svg>
