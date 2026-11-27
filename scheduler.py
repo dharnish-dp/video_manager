@@ -1,4 +1,4 @@
-"""The posting queue: at the daily slot, post the oldest approved videos to every enabled platform, then clean up.
+"""The posting queue: at each daily slot, post the oldest approved video(s) to every enabled platform, then clean up.
 
 Rules that prevent double posts:
  - each (video, platform) is tried only while its row is not `posted`, `posting` or `uncertain`
@@ -7,8 +7,9 @@ Rules that prevent double posts:
 """
 import json
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import store
 import telegram as tg
@@ -88,14 +89,57 @@ def run_slot(cfg, conn, platforms, notify=True, sleep=time.sleep):
     return results
 
 
-def slot_due(cfg, conn, now=None):
-    """True once the daily post_time has passed and today's slot has not run yet (so a late start still runs it, once)."""
-    now = now or datetime.now()
-    hh, mm = (int(x) for x in cfg["schedule"]["post_time"].split(":"))
-    if now < now.replace(hour=hh, minute=mm, second=0, microsecond=0):
-        return False
-    return store.kv_get(conn, "last_slot_date") != now.date().isoformat()
+def _clock(cfg, now=None):
+    """Current time in the configured timezone (so the slots do not depend on the server's own clock)."""
+    tz = cfg["schedule"].get("timezone")
+    return now or datetime.now(ZoneInfo(tz) if tz else None)
 
 
-def mark_slot_started(conn, now=None):
-    store.kv_set(conn, "last_slot_date", (now or datetime.now()).date().isoformat())
+def slot_times(cfg):
+    """The daily slot times as sorted (hour, minute) pairs. `post_time` (a single slot) still works."""
+    sched = cfg["schedule"]
+    raw = sched.get("post_times") or [sched["post_time"]]
+    return sorted({tuple(int(x) for x in t.split(":")) for t in raw})
+
+
+def _key(day, hh, mm):
+    return f"{day.isoformat()} {hh:02d}:{mm:02d}"      # sorts in time order
+
+
+def due_slot(cfg, conn, now=None):
+    """The key ('2026-11-28 17:00') of the slot to run now, or None.
+
+    - A slot runs once, after its time has passed.
+    - If several passed while the service was down, only the latest can run and the earlier ones are dropped, so posts
+      are never bunched together.
+    - A slot missed by more than `catchup_minutes` (default 120) is skipped: a post meant for 11:00 is not made at 21:00.
+    """
+    now = _clock(cfg, now)
+    last = store.kv_get(conn, "last_slot", "")
+    passed = []
+    for hh, mm in slot_times(cfg):
+        at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        key = _key(now.date(), hh, mm)
+        if at <= now and key > last:
+            passed.append((at, key))
+    if not passed:
+        return None
+    at, key = passed[-1]
+    if now - at > timedelta(minutes=cfg["schedule"].get("catchup_minutes", 120)):
+        store.kv_set(conn, "last_slot", key)
+        return None
+    return key
+
+
+def mark_slot_started(conn, key):
+    store.kv_set(conn, "last_slot", key)
+
+
+def next_slot(cfg, now=None):
+    """When the next slot is due (a datetime in the configured timezone)."""
+    now = _clock(cfg, now)
+    for day in (0, 1):
+        for hh, mm in slot_times(cfg):
+            at = (now + timedelta(days=day)).replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if at > now:
+                return at

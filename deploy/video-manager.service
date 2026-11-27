@@ -3,7 +3,7 @@
 #   edit User= and the two paths below, then:
 #   sudo systemctl daemon-reload && sudo systemctl enable --now video-manager
 #   journalctl -u video-manager -f        (live log)
-# The slot time in config.yaml uses the SERVER's clock: set it first, e.g.  sudo timedatectl set-timezone Asia/Kolkata
+# Slot times come from config.yaml (schedule.timezone), not from the server's own timezone.
 [Unit]
 Description=video_manager (Telegram approvals -> Instagram/YouTube/Facebook)
 After=network-online.target

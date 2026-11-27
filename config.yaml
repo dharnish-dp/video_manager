@@ -6,9 +6,11 @@ downloads_dir: downloads
 env_file: .env                     # credentials; never put keys in this file
 
 schedule:
-  post_time: "18:00"               # local time of the daily posting slot ("trend watching time")
-  videos_per_slot: 3               # how many queued videos go out per slot; the rest wait for tomorrow
-  gap_minutes: 20                  # pause between videos inside one slot
+  timezone: Asia/Kolkata           # the slot times below are in THIS timezone, whatever the server's clock says
+  post_times: ["11:00", "17:00", "22:00"]   # morning, evening and night slots (24-hour HH:MM)
+  videos_per_slot: 1               # 3 slots x 1 video = 3 posts a day; approved videos beyond that wait in the queue
+  gap_minutes: 20                  # only used when videos_per_slot is more than 1
+  catchup_minutes: 120             # a slot missed by more than this (server was off) is skipped, never posted late
   poll_seconds: 30                 # how often `run` looks at the clock
 
 platforms:                         # a platform set to false is never attempted

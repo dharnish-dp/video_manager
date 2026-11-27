@@ -5,7 +5,7 @@
 ## The path of one video
 1. **Service 1** (`tech-shorts`) makes a video and sends it to the Telegram group with Approve / Reject buttons.
 2. You press **Approve** (only user ids in `TELEGRAM_ALLOWED_USER_IDS` count). `listener.py` downloads that file, saves its details in SQLite (`video_manager.db`) and queues it.
-3. At `schedule.post_time` (18:00) `scheduler.py` takes the oldest queued videos (up to 3, 20 minutes apart) and calls each enabled poster in `poster/`.
+3. At each slot (`schedule.post_times`: 11:00, 17:00, 22:00 Asia/Kolkata) `scheduler.py` takes the single oldest queued video and calls each enabled poster in `poster/`. Three slots, one video each, so 3 posts a day.
 4. `poster/instagram.py` talks to the Graph API (picture below), stores the returned media id and sends a short result message to the Telegram group.
 
 ## What our Meta setup consists of

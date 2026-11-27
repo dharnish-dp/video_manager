@@ -40,6 +40,9 @@ def cmd_check(cfg):
     print(f"[{'FAIL' if hook.get('url') else 'ok'}] webhook: " + (hook.get("url") or "none (polling works)"))
     users = settings.allowed_users(cfg)
     print(f"[{'ok' if users else 'FAIL'}] allowed approvers: {sorted(users) or 'none, run `whoami` and put your id in TELEGRAM_ALLOWED_USER_IDS'}")
+    sched = cfg["schedule"]
+    times = ", ".join(f"{h:02d}:{m:02d}" for h, m in scheduler.slot_times(cfg))
+    print(f"[ok] schedule: {times} {sched.get('timezone') or '(server clock)'}, {sched['videos_per_slot']} video(s) per slot, now {scheduler._clock(cfg):%H:%M}")
     env = cfg["env"]
     needs = {"youtube": ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"],
              "facebook": ["FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_TOKEN"], "instagram": ["INSTAGRAM_USER_ID", "INSTAGRAM_TOKEN"]}
@@ -68,9 +71,10 @@ def scheduler_loop(cfg, dry_run):
     platforms = posters(cfg, dry_run)
     while True:
         try:
-            if scheduler.slot_due(cfg, conn):
-                scheduler.mark_slot_started(conn)
-                print(f"Posting slot ({cfg['schedule']['post_time']}) ...")
+            slot = scheduler.due_slot(cfg, conn)
+            if slot:
+                scheduler.mark_slot_started(conn, slot)
+                print(f"Posting slot {slot} ...")
                 scheduler.run_slot(cfg, conn, platforms, cfg.get("notify", True) and not dry_run)
         except Exception as exc:
             print(f"  scheduler error: {type(exc).__name__}: {exc}")
@@ -86,6 +90,9 @@ def cmd_post(cfg, dry_run):
 
 def cmd_status(cfg):
     conn = store.connect(cfg["db_path"])
+    waiting = conn.execute("SELECT COUNT(*) FROM videos WHERE status IN ('queued', 'partial')").fetchone()[0]
+    nxt = scheduler.next_slot(cfg)
+    print(f"  waiting to post: {waiting}   next slot: {nxt:%a %d %b %H:%M}" + (f" ({cfg['schedule']['timezone']})" if cfg["schedule"].get("timezone") else ""))
     for status, n in conn.execute("SELECT status, COUNT(*) FROM videos GROUP BY status"):
         print(f"  {status:9} {n}")
     for v in conn.execute("SELECT * FROM videos ORDER BY decided_at DESC LIMIT 20"):

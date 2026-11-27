@@ -10,8 +10,10 @@ The two share nothing except the Telegram message format and the video ID (a UUI
    - Reject: records it and downloads nothing.
    - A `video_id` already in the database is never accepted twice (duplicate guard).
    - If the download fails (e.g. file over Telegram's 20 MB bot limit) nothing is recorded and the buttons stay, so Approve can be pressed again.
-2. **Scheduler**: once a day at `schedule.post_time` it posts the oldest `videos_per_slot` queued videos (default 3), `gap_minutes`
-   apart; the rest wait for tomorrow. Empty queue = nothing posted. If the machine was off at the slot time, the slot runs once when it starts.
+2. **Scheduler**: three slots a day, `schedule.post_times` (default 11:00, 17:00 and 22:00 in `schedule.timezone`, Asia/Kolkata). Each slot posts
+   the **oldest** approved video (`videos_per_slot: 1`), so 3 posts a day; everything else stays downloaded in the queue for later slots.
+   Empty queue = nothing posted that slot. If the machine was off at a slot time, that slot is posted late only within `catchup_minutes`
+   (default 120); otherwise it is skipped, and several missed slots are never bunched together.
 3. **Posting**: each platform has its own status per video. A platform that already succeeded is never touched again. A platform that
    was refused is retried at the next slot (up to 3 attempts). A timeout after the upload started is marked `uncertain` and is **not**
    retried (it might be live; check the account). When nothing is left to retry the downloaded file is deleted; the record stays.
@@ -27,7 +29,7 @@ cp .env.example .env            # token + chat id are the SAME bot/group Service
 .venv/bin/python manager.py whoami   # press any button in the group: it shows your Telegram user id
 # put that id in TELEGRAM_ALLOWED_USER_IDS in .env
 .venv/bin/python manager.py check    # verifies Telegram and which platform credentials are present (posts nothing)
-.venv/bin/python manager.py run      # listen + post at the daily time (keep this running on the posting machine)
+.venv/bin/python manager.py run      # listen + post at the slot times (keep this running on the posting machine)
 ```
 
 **Windows (PowerShell or cmd)**
@@ -41,10 +43,10 @@ copy .env.example .env
 ```
 Edit `.env` with Notepad or VS Code (save as UTF-8, no quotes around values). To keep it running after logout, create a Task Scheduler task:
 trigger "At startup", action `C:\path\video_manager\.venv\Scripts\python.exe` with arguments `manager.py run` and "Start in" set to the project folder.
-If the PC sleeps through the daily time, the slot runs once when it wakes (the catch-up rule below).
+If the PC sleeps through a slot, it is posted on wake-up only if within `catchup_minutes` of the slot time, otherwise skipped.
 
 **Linux server (systemd)**: copy `deploy/video-manager.service`, edit the user and paths, then `systemctl enable --now video-manager`.
-The posting time uses the **server's clock**, and most servers are UTC. Set it first, e.g. `sudo timedatectl set-timezone Asia/Kolkata`.
+Slot times use `schedule.timezone` from `config.yaml` (Asia/Kolkata), so the server's own timezone does not matter. `tzdata` is in requirements for Windows.
 
 Other commands: `listen` (approvals only), `post --dry-run` (run a slot now, upload nothing), `post` (run a slot now, for real), `status`.
 **Caution:** `post --dry-run` still marks the videos as posted and deletes their files, so do not run it against a database with real queued videos.

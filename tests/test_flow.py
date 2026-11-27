@@ -74,10 +74,61 @@ assert not Path(cfg["downloads_dir"], f"{first}.mp4").exists()
 assert scheduler.run_slot(cfg, conn, {"youtube": yt2}, notify=False) == []      # empty queue: no post
 print("scheduler ok")
 
-# slot timing
-cfg["schedule"]["post_time"] = "18:00"
-assert not scheduler.slot_due(cfg, conn, datetime(2026, 11, 7, 17, 59))
-assert scheduler.slot_due(cfg, conn, datetime(2026, 11, 7, 18, 1))
-scheduler.mark_slot_started(conn, datetime(2026, 11, 7, 18, 1))
-assert not scheduler.slot_due(cfg, conn, datetime(2026, 11, 7, 23, 0)) and scheduler.slot_due(cfg, conn, datetime(2026, 11, 8, 18, 0))
+# --- one video per slot, oldest first; an empty bucket posts nothing
+def queue(n):
+    vid = "bbbbbbbb-0000-4000-8000-00000000000%d" % n
+    dest = tmp / "dl" / f"{vid}.mp4"; dest.write_bytes(b"v")
+    store.add_video(conn, {"video_id": vid, "title": f"Q{n}", "caption": "c", "hashtags": ["#a"], "source_url": "", "credits": ""},
+                    "queued", str(dest), -100, 7, "F", 42)
+    return vid
+q = [queue(n) for n in (1, 2, 3)]
+cfg["schedule"]["videos_per_slot"] = 1
+only_ig = P(["i1", "i2", "i3"])
+assert dict(scheduler.run_slot(cfg, conn, {"instagram": only_ig}, notify=False)) == {q[0]: "posted"}      # first slot: oldest only
+assert dict(scheduler.run_slot(cfg, conn, {"instagram": only_ig}, notify=False)) == {q[1]: "posted"}
+assert dict(scheduler.run_slot(cfg, conn, {"instagram": only_ig}, notify=False)) == {q[2]: "posted"}
+assert scheduler.run_slot(cfg, conn, {"instagram": only_ig}, notify=False) == [] and only_ig.calls == 3  # empty: nothing posted
+print("one per slot ok")
+
+# --- slot timing: 11:00, 17:00, 22:00, each once; a late start never bunches posts
+from zoneinfo import ZoneInfo
+cfg["schedule"].update(post_times=["11:00", "17:00", "22:00"], catchup_minutes=120, timezone=None)
+d = lambda h, m=0, day=7: datetime(2026, 11, day, h, m)
+assert scheduler.slot_times(cfg) == [(11, 0), (17, 0), (22, 0)]
+assert scheduler.due_slot(cfg, conn, d(10, 59)) is None
+key = scheduler.due_slot(cfg, conn, d(11, 1)); assert key == "2026-11-07 11:00", key
+scheduler.mark_slot_started(conn, key)
+assert scheduler.due_slot(cfg, conn, d(11, 30)) is None and scheduler.due_slot(cfg, conn, d(16, 59)) is None   # already ran
+assert scheduler.due_slot(cfg, conn, d(17, 0)) == "2026-11-07 17:00"
+scheduler.mark_slot_started(conn, "2026-11-07 17:00")
+assert scheduler.due_slot(cfg, conn, d(22, 5)) == "2026-11-07 22:00"
+scheduler.mark_slot_started(conn, "2026-11-07 22:00")
+assert scheduler.due_slot(cfg, conn, d(23, 59)) is None and scheduler.due_slot(cfg, conn, d(10, 0, day=8)) is None
+assert scheduler.due_slot(cfg, conn, d(11, 0, day=8)) == "2026-11-08 11:00"                                  # next day starts again
+
+store.kv_set(conn, "last_slot", "")                  # service started at 22:30 after being off all day: ONE post (22:00), not three
+assert scheduler.due_slot(cfg, conn, d(22, 30)) == "2026-11-07 22:00"
+scheduler.mark_slot_started(conn, "2026-11-07 22:00")
+assert scheduler.due_slot(cfg, conn, d(22, 31)) is None
+
+store.kv_set(conn, "last_slot", "")                  # started at 20:30: the 17:00 slot is 3.5 h old, too late -> skipped
+assert scheduler.due_slot(cfg, conn, d(20, 30)) is None and scheduler.due_slot(cfg, conn, d(20, 31)) is None
+assert scheduler.due_slot(cfg, conn, d(22, 0)) == "2026-11-07 22:00"                                          # waits for the real slot
+
+store.kv_set(conn, "last_slot", "")                  # started at 18:30: 17:00 is 90 min old, still inside the grace period
+assert scheduler.due_slot(cfg, conn, d(18, 30)) == "2026-11-07 17:00"
+
+# --- timezone: slot times are read in Asia/Kolkata whatever the server clock says
+cfg["schedule"]["timezone"] = "Asia/Kolkata"
+store.kv_set(conn, "last_slot", "")
+ist = lambda h, m=0: datetime(2026, 11, 7, h, m, tzinfo=ZoneInfo("Asia/Kolkata"))
+assert scheduler._clock(cfg).tzinfo is not None
+assert scheduler.due_slot(cfg, conn, ist(10, 59)) is None and scheduler.due_slot(cfg, conn, ist(11, 1)) == "2026-11-07 11:00"
+assert scheduler.next_slot(cfg, ist(11, 30)).strftime("%H:%M") == "17:00"
+assert scheduler.next_slot(cfg, ist(23, 0)).strftime("%Y-%m-%d %H:%M") == "2026-11-08 11:00"
+for bad in (["25:00"], ["9am"]):
+    try: settings._check_schedule({"post_times": bad}); raise AssertionError("bad time accepted")
+    except SystemExit: pass
+try: settings._check_schedule({"post_times": ["11:00"], "timezone": "Mars/Base"}); raise AssertionError("bad timezone accepted")
+except SystemExit: pass
 print("slot timing ok")
