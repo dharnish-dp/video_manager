@@ -1,0 +1,7 @@
+# Normalise line endings so a Windows checkout (autocrlf) and Linux behave the same.
+* text=auto
+*.sh text eol=lf
+*.service text eol=lf
+*.png binary
+*.mp4 binary
+*.db binary

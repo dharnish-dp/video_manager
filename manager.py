@@ -94,6 +94,9 @@ def cmd_status(cfg):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):      # a Windows console may not encode every title or error text; never crash on print
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config")
     ap.add_argument("command", choices=["check", "whoami", "listen", "post", "run", "status"])

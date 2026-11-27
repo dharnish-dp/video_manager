@@ -18,8 +18,10 @@ The two share nothing except the Telegram message format and the video ID (a UUI
 4. A short result message is posted in the group as a reply to the video.
 
 ## Setup
+Needs Python 3.9 or newer. Works on macOS, Linux and Windows (pure Python, no OS-specific calls).
+
+**macOS / Linux**
 ```bash
-cd /Users/ddp/Desktop/video_manager
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env            # token + chat id are the SAME bot/group Service 1 uses
 .venv/bin/python manager.py whoami   # press any button in the group: it shows your Telegram user id
@@ -27,8 +29,26 @@ cp .env.example .env            # token + chat id are the SAME bot/group Service
 .venv/bin/python manager.py check    # verifies Telegram and which platform credentials are present (posts nothing)
 .venv/bin/python manager.py run      # listen + post at the daily time (keep this running on the posting machine)
 ```
+
+**Windows (PowerShell or cmd)**
+```bat
+py -3 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+copy .env.example .env
+.venv\Scripts\python manager.py whoami
+.venv\Scripts\python manager.py check
+.venv\Scripts\python manager.py run
+```
+Edit `.env` with Notepad or VS Code (save as UTF-8, no quotes around values). To keep it running after logout, create a Task Scheduler task:
+trigger "At startup", action `C:\path\video_manager\.venv\Scripts\python.exe` with arguments `manager.py run` and "Start in" set to the project folder.
+If the PC sleeps through the daily time, the slot runs once when it wakes (the catch-up rule below).
+
+**Linux server (systemd)**: copy `deploy/video-manager.service`, edit the user and paths, then `systemctl enable --now video-manager`.
+The posting time uses the **server's clock**, and most servers are UTC. Set it first, e.g. `sudo timedatectl set-timezone Asia/Kolkata`.
+
 Other commands: `listen` (approvals only), `post --dry-run` (run a slot now, upload nothing), `post` (run a slot now, for real), `status`.
-Only one process may poll Telegram per bot token. Tests: `.venv/bin/python tests/test_flow.py` (fake Telegram and posters, no network).
+**Caution:** `post --dry-run` still marks the videos as posted and deletes their files, so do not run it against a database with real queued videos.
+Only one process may poll Telegram per bot token (do not run it on two machines at once). Tests: `.venv/bin/python tests/test_flow.py`, or `.venv\Scripts\python tests\test_flow.py` on Windows (fake Telegram and posters, no network).
 
 ## Platform credentials (UNTESTED code: each needs your accounts)
 - **YouTube**: Google Cloud project, YouTube Data API v3, OAuth client, a refresh token for the channel with the `youtube.upload` scope.

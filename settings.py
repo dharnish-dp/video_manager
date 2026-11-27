@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 def load(config_path=None):
     """Return the settings dict. Paths are made absolute relative to the config file; secrets are under cfg['env']."""
     path = Path(config_path or HERE / "config.yaml").resolve()
-    cfg = yaml.safe_load(path.read_text())
+    cfg = yaml.safe_load(path.read_text(encoding="utf-8"))     # explicit: the Windows default is not UTF-8
     base = path.parent
     for key in ("db_path", "downloads_dir", "env_file"):
         cfg[key] = str((base / cfg[key]).resolve())

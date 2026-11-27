@@ -1,0 +1,21 @@
+# systemd unit for a Linux server. Install:
+#   sudo cp deploy/video-manager.service /etc/systemd/system/
+#   edit User= and the two paths below, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now video-manager
+#   journalctl -u video-manager -f        (live log)
+# The slot time in config.yaml uses the SERVER's clock: set it first, e.g.  sudo timedatectl set-timezone Asia/Kolkata
+[Unit]
+Description=video_manager (Telegram approvals -> Instagram/YouTube/Facebook)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/video_manager
+ExecStart=/home/ubuntu/video_manager/.venv/bin/python -u manager.py run
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
