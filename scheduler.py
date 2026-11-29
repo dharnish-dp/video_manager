@@ -48,6 +48,8 @@ def post_video(cfg, conn, video, platforms, notify=True):
             store.set_platform(conn, vid, name, "failed", error=exc)
         except Exception as exc:     # a bug in one poster must not stop the others or the slot
             store.set_platform(conn, vid, name, "failed", error=f"{type(exc).__name__}: {exc}")
+        row = store.platform_state(conn, vid).get(name)
+        print(f"  {vid[:8]} {name}: {row['status']}" + (f" - {row['error']}" if row and row["error"] else ""))     # visible in journalctl
 
     state = store.platform_state(conn, vid)
 

@@ -63,13 +63,11 @@ If Service 1 (video rendering) ever runs on the same box, plan for 2 vCPU / 4 GB
 
 ## 4. Setup runbook (about 30 minutes)
 
-**4.1 First login and users** (as root, once)
-```bash
-adduser --disabled-password --gecos "" deploy
-usermod -aG sudo deploy
-mkdir -p /home/deploy/.ssh && cp ~/.ssh/authorized_keys /home/deploy/.ssh/ && chown -R deploy:deploy /home/deploy/.ssh
-```
-Then edit `/etc/ssh/sshd_config`: `PermitRootLogin no`, `PasswordAuthentication no`; run `systemctl reload ssh`. Test a second terminal as `deploy` **before** closing the root one.
+**4.1 First login and users**
+On AWS you log in as `ubuntu` with your key pair; root login and passwords are already off, so there is nothing to create. The exact AWS launch
+settings and the whole sequence are in [`deploy/README.md`](../deploy/README.md), and `deploy/setup-server.sh` automates 4.2 and the Python environment.
+On another provider that gives you only `root`, create a normal user first (`adduser`, add it to `sudo`, copy `authorized_keys`), set
+`PermitRootLogin no` and `PasswordAuthentication no` in `/etc/ssh/sshd_config`, and test a second terminal before closing the first.
 
 **4.2 Base packages, firewall, time**
 ```bash
@@ -82,7 +80,7 @@ sudo fallocate -l 1G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapf
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ```
 
-**4.3 Application** (as `deploy`)
+**4.3 Application** (as `ubuntu`)
 ```bash
 git clone https://github.com/dharnish-dp/video_manager.git ~/video_manager
 cd ~/video_manager
@@ -92,16 +90,16 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 **4.4 Secrets and data** (from your laptop)
 ```bash
-scp /Users/ddp/Desktop/video_manager/.env deploy@SERVER:~/video_manager/.env
-scp /Users/ddp/Desktop/video_manager/video_manager.db deploy@SERVER:~/video_manager/   # optional: the cleaned DB (keeps history and Telegram position)
-ssh deploy@SERVER 'chmod 600 ~/video_manager/.env'
+scp /Users/ddp/Desktop/video_manager/.env ubuntu@SERVER:~/video_manager/.env
+scp /Users/ddp/Desktop/video_manager/video_manager.db ubuntu@SERVER:~/video_manager/   # optional: the cleaned DB (keeps history and Telegram position)
+ssh ubuntu@SERVER 'chmod 600 ~/video_manager/.env'
 ```
 Remove `FACEBOOK_APP_SECRET` from the server's `.env`; nothing uses it. Stop any copy running on the Mac first.
 
 **4.5 Verify, then start**
 ```bash
 cd ~/video_manager && .venv/bin/python manager.py check     # Telegram ok, Instagram credentials present, others disabled
-sudo cp deploy/video-manager.service /etc/systemd/system/   # edit User= and paths if not "deploy"
+sudo cp deploy/video-manager.service /etc/systemd/system/   # edit User= and paths if not "ubuntu"
 sudo systemctl daemon-reload && sudo systemctl enable --now video-manager
 journalctl -u video-manager -f                               # live log; Ctrl-C leaves it running
 ```
@@ -117,12 +115,12 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full
 ProtectHome=read-only
-ReadWritePaths=/home/deploy/video_manager
+ReadWritePaths=/home/ubuntu/video_manager
 ```
 Verify it still starts after adding them.
 
 **Backups**
-- Nightly SQLite backup (cron as `deploy`): `0 3 * * * sqlite3 /home/deploy/video_manager/video_manager.db ".backup '/home/deploy/backups/vm-$(date +\%F).db'" && find /home/deploy/backups -mtime +14 -delete`
+- Nightly SQLite backup (cron as `ubuntu`): `0 3 * * * sqlite3 /home/ubuntu/video_manager/video_manager.db ".backup '/home/ubuntu/backups/vm-$(date +\%F).db'" && find /home/ubuntu/backups -mtime +14 -delete`
 - Provider snapshots weekly (about 20% of the server price).
 - Keep the Instagram token in a password manager too; the server copy is not the only copy.
 
@@ -138,7 +136,7 @@ cd ~/video_manager && git pull && .venv/bin/pip install -r requirements.txt && s
 Do it **just after a slot has finished**, not within a few minutes of 11:00, 17:00 or 22:00: a restart in the middle of an upload leaves that post `uncertain`.
 
 **Secrets**
-- `.env` is `chmod 600`, owned by `deploy`, never in git.
+- `.env` is `chmod 600`, owned by `ubuntu`, never in git.
 - If a token leaks: Business settings, Users, System users, revoke and regenerate, update `.env`, restart.
 - Prefer a token with only `instagram_basic` and `instagram_content_publish`.
 
