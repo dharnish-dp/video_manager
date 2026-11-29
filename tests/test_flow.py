@@ -132,3 +132,10 @@ for bad in (["25:00"], ["9am"]):
 try: settings._check_schedule({"post_times": ["11:00"], "timezone": "Mars/Base"}); raise AssertionError("bad timezone accepted")
 except SystemExit: pass
 print("slot timing ok")
+
+# --- Instagram caption keeps at most 5 hashtags; other platforms keep them all
+from poster import details as _details
+_d = _details.build({"title": "T", "caption": "Cap", "hashtags": ["#a", "#b", "#c", "#d", "#e", "#f", "#g"], "source_url": "", "credits": ""})
+assert _d["instagram"]["caption"].count("#") == 5 and "#f" not in _d["instagram"]["caption"], _d["instagram"]["caption"]
+assert "#g" in _d["facebook"]["description"] and "#g" in _d["youtube"]["description"]
+print("hashtag cap ok")

@@ -6,6 +6,7 @@ not count toward the daily publishing limit.
 
     .venv/bin/python tools/probe_instagram.py downloads/*.mp4
     .venv/bin/python tools/probe_instagram.py --config tradewithdp/config.yaml some.mp4
+    .venv/bin/python tools/probe_instagram.py --url https://example.com/some.mp4     # the public-URL method
 """
 import argparse
 import shutil
@@ -33,7 +34,7 @@ def describe(path):
     return info
 
 
-def probe(cfg, path):
+def probe(cfg, path, caption="probe (never published)"):
     env = cfg["env"]
     user, token = env.get("INSTAGRAM_USER_ID"), env.get("INSTAGRAM_TOKEN")
     if not user or not token:
@@ -41,7 +42,7 @@ def probe(cfg, path):
     graph = f"https://graph.facebook.com/{cfg['instagram']['graph_version']}"
     size = Path(path).stat().st_size
     made = requests.post(f"{graph}/{user}/media", data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": "probe (never published)",
+        "media_type": "REELS", "upload_type": "resumable", "caption": caption,
         "share_to_feed": "false", "access_token": token}, timeout=30)
     if not made.ok:
         return f"STEP 1 container refused: {made.status_code} {made.text[:400]}"
@@ -64,16 +65,46 @@ def probe(cfg, path):
         time.sleep(5)
 
 
+def probe_url(cfg, url, caption="probe (never published)"):
+    """The other upload method: Instagram downloads the video from a public URL itself. Still never publishes."""
+    env = cfg["env"]
+    user, token = env.get("INSTAGRAM_USER_ID"), env.get("INSTAGRAM_TOKEN")
+    graph = f"https://graph.facebook.com/{cfg['instagram']['graph_version']}"
+    made = requests.post(f"{graph}/{user}/media", data={
+        "media_type": "REELS", "video_url": url, "caption": caption, "share_to_feed": "false", "access_token": token}, timeout=30)
+    if not made.ok:
+        return f"STEP 1 container refused: {made.status_code} {made.text[:400]}"
+    container = made.json()["id"]
+    deadline = time.time() + WAIT_SECONDS
+    while True:
+        st = requests.get(f"{graph}/{container}", params={"fields": "status_code,status", "access_token": token}, timeout=30).json()
+        code = st.get("status_code")
+        if code == "FINISHED":
+            return "OK: Instagram fetched and processed it from the URL (not published)"
+        if code in ("ERROR", "EXPIRED"):
+            return f"PROCESSING FAILED: {st.get('status', code)}"
+        if time.time() > deadline:
+            return f"still processing after {WAIT_SECONDS}s (last: {code})"
+        time.sleep(5)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config")
-    ap.add_argument("files", nargs="+")
+    ap.add_argument("--caption", default="probe (never published)", help="caption to send with the container (nothing is published)")
+    ap.add_argument("--url", help="test the public-URL method with this https/http link to a video instead of uploading bytes")
+    ap.add_argument("files", nargs="*")
     args = ap.parse_args()
     cfg = settings.load(args.config)
+    if args.url:
+        print(f"URL method: {args.url}\n   result: {probe_url(cfg, args.url, args.caption)}")
+        return
+    if not args.files:
+        ap.error("give one or more video files, or --url")
     for f in args.files:
         print(f"{Path(f).name}\n   file: {describe(f)}")
         try:
-            print(f"   result: {probe(cfg, f)}")
+            print(f"   result: {probe(cfg, f, args.caption)}")
         except requests.RequestException as exc:
             print(f"   result: network error {type(exc).__name__}: {str(exc)[:200]}")
 

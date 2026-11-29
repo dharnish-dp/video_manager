@@ -2,7 +2,7 @@
 
 YT_TITLE_MAX = 100
 IG_CAPTION_MAX = 2200
-IG_HASHTAGS_MAX = 30
+IG_HASHTAGS_MAX = 5      # Instagram now allows only 5 hashtags per post; the first five from Service 1 are kept
 
 
 def build(d):
