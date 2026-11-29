@@ -7,7 +7,7 @@ env_file: .env                     # credentials; never put keys in this file
 
 schedule:
   timezone: Asia/Kolkata           # the slot times below are in THIS timezone, whatever the server's clock says
-  post_times: ["11:00", "17:00", "22:00"]   # morning, evening and night slots (24-hour HH:MM)
+  post_times: ["12:10", "17:00", "22:00"]   # morning, evening and night slots (24-hour HH:MM)
   videos_per_slot: 1               # 3 slots x 1 video = 3 posts a day; approved videos beyond that wait in the queue
   gap_minutes: 20                  # only used when videos_per_slot is more than 1
   catchup_minutes: 120             # a slot missed by more than this (server was off) is skipped, never posted late
